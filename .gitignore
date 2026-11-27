@@ -1,0 +1,11 @@
+bin/
+dist/
+backup/
+package/plugins/
+nexus/
+old/
+editor/*.html
+!editor/*.template.html
+icon_256.png
+PLANO.md
+icones-pecas.png

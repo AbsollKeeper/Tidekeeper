@@ -1,0 +1,340 @@
+<title>Tidekeeper Rod Parts Mask</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same workbench as Beastkeeper's hare painter: the 3D rod on the left, the tool rail on the right. */
+:root {
+  --bg: #e9e4dc; --panel: #f5f1ea; --ink: #2b241d; --muted: #6f6357; --line: #d3c9bb;
+  --accent: #8a3b22; --accent-ink: #fff7ef; --stage: #cfc6b8; --field: #fffdf9; --ok: #3d6b35; --warn: #9a5b12;
+  --display: "Spectral SC", Georgia, serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1d1915; --panel: #26211c; --ink: #ece4d8; --muted: #a89a89; --line: #3a322a;
+  --accent: #d07a52; --accent-ink: #1d1915; --stage: #2e2822; --field: #1a1612; --ok: #8cc47e; --warn: #e2a85a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1d1915; --panel: #26211c; --ink: #ece4d8; --muted: #a89a89; --line: #3a322a;
+  --accent: #d07a52; --accent-ink: #1d1915; --stage: #2e2822; --field: #1a1612; --ok: #8cc47e; --warn: #e2a85a; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); margin: 0; }
+.wrap { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px;
+  padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+.stage { position: relative; min-height: 0; min-width: 0; background: var(--stage); border-radius: 6px; overflow: hidden; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hint { position: absolute; left: 12px; bottom: 10px; right: 12px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.rail { min-width: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0; letter-spacing: .02em; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.seg.two { grid-template-columns: repeat(2, 1fr); }
+.parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+button { font: inherit; font-size: 13px; padding: 7px 8px; border-radius: 4px; border: 1px solid var(--line); background: var(--field); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.35); flex: none; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > input[type=range] { flex: 1; min-width: 0; }
+.val { font-family: var(--mono); font-size: 12px; width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+select { font: inherit; font-size: 13px; padding: 6px; border-radius: 4px; border: 1px solid var(--line); background: var(--field); color: var(--ink); flex: 1; min-width: 0; }
+.status { font-size: 12px; color: var(--muted); min-height: 1.4em; }
+.status.ok { color: var(--ok); } .status.warn { color: var(--warn); }
+.count { font-family: var(--mono); font-size: 12px; color: var(--muted); display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; }
+@media (max-width: 760px) {
+  .wrap { grid-template-columns: 1fr; grid-template-rows: 62vh auto; height: auto; }
+  .rail { overflow: visible; }
+}
+</style>
+
+<div class="wrap">
+  <div class="stage" id="stage">
+    <div class="hint" id="hint">Left drag paints · right drag turns the rod · wheel zooms</div>
+  </div>
+  <div class="rail">
+    <div>
+      <h1>Rod parts mask</h1>
+      <p class="lead">Mark where each part is on the grey rod. When a part is fitted at the Rod Stand, the area you marked takes that metal's colour. Leave unmarked what never changes.</p>
+    </div>
+
+    <section>
+      <span class="label">Part</span>
+      <div class="parts" role="group" aria-label="Part">
+        <button id="pLine" aria-pressed="true"><span class="dot" style="background:#ff0000"></span>Line</button>
+        <button id="pReel" aria-pressed="false"><span class="dot" style="background:#00ff00"></span>Reel</button>
+        <button id="pGrip" aria-pressed="false"><span class="dot" style="background:#0000ff"></span>Grip</button>
+        <button id="pHook" aria-pressed="false"><span class="dot" style="background:#ffff00"></span>Hook</button>
+      </div>
+    </section>
+
+    <section>
+      <span class="label">Tool</span>
+      <div class="seg" role="group" aria-label="Tool">
+        <button id="tBrush" aria-pressed="true">Paint</button>
+        <button id="tErase" aria-pressed="false">Erase</button>
+        <button id="tWand" aria-pressed="false">Whole piece</button>
+      </div>
+      <div class="row"><label for="size" class="label" style="width:64px">Brush</label><input id="size" type="range" min="2" max="80" value="14"><span class="val" id="sizeV">14 px</span></div>
+      <p class="lead">Shift while painting erases. Whole piece: click a piece of the rod (the reel, a ring, the handle) and all of it takes the part (Shift: clears it). Zoom in for small bits.</p>
+      <div class="seg two" id="touchRow" hidden>
+        <button id="mPaint" aria-pressed="true">Touch paints</button>
+        <button id="mTurn" aria-pressed="false">Touch turns</button>
+      </div>
+    </section>
+
+
+    <section>
+      <span class="label">View</span>
+      <div class="seg"><button data-view="all">Whole rod</button><button data-view="tip">Tip</button><button data-view="foot">Handle</button></div>
+    </section>
+
+    <section>
+      <span class="label">Whole mask</span>
+      <div class="seg two">
+        <button id="undo">Undo</button>
+        <button id="none">Clear all</button>
+      </div>
+      <div class="count" id="count"></div>
+    </section>
+
+    <section>
+      <span class="label">Saving</span>
+      <button id="dl" hidden>Download rod_mask.png</button>
+      <div class="status" id="status">Every change is saved on its own.</div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script id="rod" type="application/json">__ROD__</script>
+<script>
+// The rod's texture is a tiny shared palette (64 x 64), so the parts are marked on the model's triangles instead:
+// one part number per triangle, which the mod turns into sub-meshes with their own tinted material.
+const ROD = JSON.parse(document.getElementById("rod").textContent);
+// the part to paint: the one with as many triangles as a map given with the model (the check of a cast rod), else the first
+const part = (ROD.preset && ROD.parts.find(q => q.t.length / 3 === ROD.preset.length)) || ROD.parts[0];
+const $ = id => document.getElementById(id);
+const status = (t, cls) => { const s = $("status"); s.textContent = t; s.className = "status" + (cls ? " " + cls : ""); };
+
+const PARTS = [["Line", [1, 0.1, 0.1]], ["Reel", [0.15, 0.85, 0.2]], ["Grip", [0.2, 0.35, 1]], ["Hook", [1, 0.9, 0.1]]];
+const NT = part.t.length / 3;
+let tri = new Uint8Array(NT);   // 0 nothing, 1..4 Line, Reel, Grip, Hook
+const undo = [];
+
+// welded pieces: triangles that share a vertex position belong to the same piece of the rod
+const piece = new Int32Array(NT);
+(function pieces() {
+  const key = i => part.v[i * 3].toFixed(4) + "," + part.v[i * 3 + 1].toFixed(4) + "," + part.v[i * 3 + 2].toFixed(4);
+  const weld = new Map(), id = new Int32Array(part.v.length / 3);
+  for (let i = 0; i < id.length; i++) { const k = key(i); if (!weld.has(k)) weld.set(k, weld.size); id[i] = weld.get(k); }
+  const up = new Int32Array(weld.size).map((_, i) => i);
+  const find = x => { while (up[x] !== x) { up[x] = up[up[x]]; x = up[x]; } return x; };
+  for (let f = 0; f < NT; f++) { const a = find(id[part.t[f * 3]]); for (let k = 1; k < 3; k++) { const b = find(id[part.t[f * 3 + k]]); if (a !== b) up[b] = a; } }
+  for (let f = 0; f < NT; f++) piece[f] = find(id[part.t[f * 3]]);
+})();
+
+let renderer, scene, camera, controls, mesh, geo, centers, AXIS = 2, CENTER, LEN = 1;
+
+function compose() {
+  const col = geo.getAttribute("color"), a = col.array;
+  const n = [0, 0, 0, 0];
+  for (let f = 0; f < NT; f++) {
+    const s = tri[f] - 1; let c;
+    if (s >= 0) n[s]++;
+    c = s < 0 ? [0.32, 0.32, 0.32] : PARTS[s][1];
+    for (let k = 0; k < 3; k++) { a[(f * 3 + k) * 3] = c[0]; a[(f * 3 + k) * 3 + 1] = c[1]; a[(f * 3 + k) * 3 + 2] = c[2]; }
+  }
+  col.needsUpdate = true;
+  $("count").innerHTML = PARTS.map((p, k) => `<span>${p[0]}</span><span>${n[k]} triangles</span>`).join("");
+}
+
+function build() {
+  const stage = $("stage");
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  stage.prepend(renderer.domElement);
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(getComputedStyle(stage).backgroundColor);
+  camera = new THREE.PerspectiveCamera(35, 1, 0.002, 50);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x5a5048, 0.55));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.5); sun.position.set(1, 2, 1.5); scene.add(sun);
+
+  // one corner per triangle (not shared), so each triangle can show its own colour
+  const pos = new Float32Array(NT * 9), uv = new Float32Array(NT * 6);
+  centers = new Float32Array(NT * 3);
+  for (let f = 0; f < NT; f++) {
+    const order = [0, 2, 1];   // Unity is left-handed: mirror x and flip the winding
+    for (let k = 0; k < 3; k++) {
+      const vi = part.t[f * 3 + order[k]], o = (f * 3 + k);
+      pos[o * 3] = -part.v[vi * 3]; pos[o * 3 + 1] = part.v[vi * 3 + 1]; pos[o * 3 + 2] = part.v[vi * 3 + 2];
+      uv[o * 2] = part.uv[vi * 2]; uv[o * 2 + 1] = part.uv[vi * 2 + 1];
+      centers[f * 3] += pos[o * 3] / 3; centers[f * 3 + 1] += pos[o * 3 + 1] / 3; centers[f * 3 + 2] += pos[o * 3 + 2] / 3;
+    }
+  }
+  geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(NT * 9).fill(1), 3));
+  geo.computeVertexNormals(); geo.computeBoundingBox();
+  mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  scene.add(mesh);
+
+  const bb = geo.boundingBox, c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3()), len = Math.max(sz.x, sz.y, sz.z);
+  const axis = sz.z >= sz.x && sz.z >= sz.y ? 2 : sz.x >= sz.y ? 0 : 1;
+  AXIS = axis; CENTER = c.clone(); LEN = len;
+  camera.up.set(axis === 0 ? 1 : 0, axis === 1 ? 1 : 0, axis === 2 ? 1 : 0);
+  const side = axis === 1 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.copy(c);
+  camera.position.copy(c).add(side.multiplyScalar(len * 1.9));
+  controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+  controls.enablePan = true; controls.screenSpacePanning = true; controls.keyPanSpeed = 20; controls.listenToKeyEvents(window);
+  controls.minDistance = len * 0.01;
+  controls.update();
+  const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); };
+  new ResizeObserver(resize).observe(stage); resize();
+  (function loop() { requestAnimationFrame(loop); renderer.render(scene, camera); })();
+  hookPainting();
+}
+
+// ---------- painting
+let tool = "brush", slot = 0, touchTurns = false;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function hit(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  return ray.intersectObject(mesh)[0] || null;
+}
+function pushUndo() { undo.push(tri.slice()); if (undo.length > 40) undo.shift(); }
+let pending = false;
+function refresh() { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false; compose(); }); }
+function brushRadius() {   // the slider is in screen pixels: turn it into model units at the current zoom
+  const dist = camera.position.distanceTo(controls.target), h = renderer.domElement.clientHeight || 600;
+  return (+$("size").value) * 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / h;
+}
+function dab(h, erase) {
+  const v = erase ? 0 : slot + 1, p = h.point, r = brushRadius(), r2 = r * r;
+  tri[h.faceIndex] = v;
+  for (let f = 0; f < NT; f++) {
+    const dx = centers[f * 3] - p.x, dy = centers[f * 3 + 1] - p.y, dz = centers[f * 3 + 2] - p.z;
+    if (dx * dx + dy * dy + dz * dz <= r2) tri[f] = v;
+  }
+}
+function wholePiece(h, erase) {
+  const v = erase ? 0 : slot + 1, pc = piece[h.faceIndex];
+  for (let f = 0; f < NT; f++) if (piece[f] === pc) tri[f] = v;
+}
+function hookPainting() {
+  const el = renderer.domElement;
+  let painting = false;
+  el.addEventListener("contextmenu", e => e.preventDefault());
+  // runs before the camera's own handler (capture): on the rod it paints and the camera stays still
+  el.addEventListener("pointerdown", ev => {
+    controls.enabled = true;
+    if (ev.button !== 0) return;
+    if (ev.pointerType === "touch" && touchTurns) return;
+    const h = hit(ev); if (!h) return;
+    controls.enabled = false;
+    pushUndo();
+    const erase = tool === "erase" || ev.shiftKey;
+    if (tool === "wand") { wholePiece(h, erase); refresh(); dirty(); setTimeout(() => controls.enabled = true, 0); return; }
+    painting = true; dab(h, erase); refresh(); dirty();
+    el.setPointerCapture(ev.pointerId);
+  }, true);
+  el.addEventListener("pointermove", ev => {
+    if (!painting) return;
+    const h = hit(ev); if (!h) return;
+    dab(h, tool === "erase" || ev.shiftKey); refresh();
+  });
+  const stop = () => { painting = false; controls.enabled = true; };
+  el.addEventListener("pointerup", stop); el.addEventListener("pointercancel", stop);
+  if (matchMedia("(pointer: coarse)").matches) {
+    $("touchRow").hidden = false;
+    $("hint").textContent = "Pick Touch paints or Touch turns · two fingers zoom";
+  } else $("hint").textContent = "Drag on the rod paints · drag beside it goes round the rod · right drag slides · wheel zooms";
+  setTouch(false);
+}
+function setTouch(turn) {
+  touchTurns = turn;
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+  $("mPaint").setAttribute("aria-pressed", String(!turn)); $("mTurn").setAttribute("aria-pressed", String(turn));
+}
+
+// ---------- views: the camera always beside the rod, looking at the whole or at one end
+function setView(v) {
+  const t = CENTER.clone(), half = LEN / 2;
+  if (v === "tip") t.setComponent(AXIS, CENTER.getComponent(AXIS) + half * 0.8);
+  if (v === "foot") t.setComponent(AXIS, CENTER.getComponent(AXIS) - half * 0.8);
+  const d = v === "all" ? LEN * 1.9 : LEN * 0.35;
+  const dir = camera.position.clone().sub(controls.target); dir.setComponent(AXIS, 0);
+  if (dir.lengthSq() < 1e-9) dir.set(AXIS === 1 ? 1 : 0, AXIS === 1 ? 0 : 1, 0);
+  controls.target.copy(t);
+  camera.position.copy(t).add(dir.normalize().multiplyScalar(d));
+  controls.update();
+}
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => setView(b.dataset.view));
+
+// ---------- controls
+function pick(group, id) { group.forEach(b => $(b).setAttribute("aria-pressed", String(b === id))); }
+const tools = ["tBrush", "tErase", "tWand"];
+const partBtns = ["pLine", "pReel", "pGrip", "pHook"];
+partBtns.forEach((id, k) => $(id).onclick = () => { slot = k; pick(partBtns, id); if (tool === "erase") { tool = "brush"; pick(tools, "tBrush"); } });
+$("tBrush").onclick = () => { tool = "brush"; pick(tools, "tBrush"); };
+$("tErase").onclick = () => { tool = "erase"; pick(tools, "tErase"); };
+$("tWand").onclick = () => { tool = "wand"; pick(tools, "tWand"); };
+$("mPaint").onclick = () => setTouch(false);
+$("mTurn").onclick = () => setTouch(true);
+$("size").oninput = () => $("sizeV").textContent = $("size").value + " px";
+$("undo").onclick = () => { const d = undo.pop(); if (d) { tri = d; compose(); dirty(); } };
+$("none").onclick = () => { pushUndo(); tri.fill(0); compose(); dirty(); };
+let saveTimer = null;
+function dirty() {
+  if (!db) { status("Changes stay in this page only: saving needs a signed-in view.", "warn"); return; }
+  status("Saving…");
+  clearTimeout(saveTimer); saveTimer = setTimeout(flush, 700);
+}
+async function flush() {
+  clearTimeout(saveTimer); saveTimer = null;
+  if (!db) return;
+  try {
+    await db.doc(MASK_DOC).set({ tris: text(), count: NT, savedAt: new Date().toISOString() });
+    status("Saved. Tell Claude when you're done.", "ok");
+  } catch (e) { status("Couldn't save (" + (e && e.code || "error") + "). Paint again to retry.", "warn"); }
+}
+window.addEventListener("pagehide", () => { if (saveTimer) flush(); });
+
+// ---------- saving: one digit per triangle (0 nothing, 1 Line, 2 Reel, 3 Grip, 4 Hook)
+let db = null, downloads = null;
+const MASK_DOC = "masks/rod";
+const text = () => Array.from(tri).join("");
+$("dl").onclick = async () => {
+  try {
+    await downloads.save({ filename: "rod_parts.txt", data: new Blob([text()], { type: "text/plain" }) });
+    status("Downloaded.", "ok");
+  } catch (e) { if (!e || e.code !== "declined") status("Download didn't go through.", "warn"); }
+};
+async function loadSaved() {
+  if (!window.claude || !window.claude.use) return;
+  claude.use("downloads").then(d => { downloads = d; if (d) $("dl").hidden = false; });
+  db = await claude.use("db");
+  if (!db) return;
+  try {
+    const snap = await db.doc(MASK_DOC).get();
+    const data = snap && snap.exists ? snap.data() : null;
+    if (data && data.tris && data.tris.length === NT) {
+      for (let f = 0; f < NT; f++) tri[f] = +data.tris[f] || 0;
+      compose(); status("Loaded your saved parts (" + new Date(data.savedAt).toLocaleString() + ").", "ok");
+    }
+  } catch (e) { /* nothing saved yet */ }
+}
+
+// start only after everything above is defined
+if (ROD.preset && ROD.preset.length === NT) for (let f = 0; f < NT; f++) tri[f] = +ROD.preset[f] || 0;
+build(); compose(); if (!ROD.preset) loadSaved(); else status(ROD.presetNote || "Your map, shown on this model. Nothing here is saved.", "ok");
+</script>
