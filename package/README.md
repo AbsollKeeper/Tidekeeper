@@ -37,7 +37,8 @@ Every module can be switched off on its own.
   - **Reel:** the line comes in faster.
   - **Rod Grip:** a surge frays the line less and takes less of it.
   - **Fish Hook:** more time to set the hook after a nibble.
-- A part's recipe opens once every fish below its tier is in your log (Bronze: the Meadows and the Black Forest; Iron: also the Swamp and the caves...).
+- A part's recipe opens once every fish below its tier is in your log (Bronze: the Meadows and the Black Forest; Iron: also the Swamp and the Mountain caves...).
+- Hugin the raven explains it the first time you hold a fishing rod and the first time you build a Rod Stand.
 - The parts are kept inside the rod, so they go with it to any chest, world or server. The rod shows them: each part takes on its metal's colour, and so do the line and the float when you cast. Eitr line glows.
 
 ### Ægir's Log
@@ -67,6 +68,7 @@ Each dish is made in the cauldron with that biome's fish. Its recipe opens the f
 
 - [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/)
 - It adds items and a building piece, so every player on a server should have it. The server itself doesn't need it.
+- Works with **Vikings Archer**: its bow abilities leave the fishing rod alone, so holding block reels the line.
 
 ## Installation
 
@@ -141,7 +143,8 @@ Cada parte pode ser desligada separadamente.
   - **Reel:** a linha vem mais rápido.
   - **Rod Grip:** a arrancada desgasta menos a linha e leva menos dela.
   - **Fish Hook:** mais tempo para fisgar depois da beliscada.
-- A receita de uma peça abre quando todos os peixes abaixo do nível dela estão no seu registro (Bronze: Meadows e Black Forest; Iron: também Swamp e as cavernas...).
+- A receita de uma peça abre quando todos os peixes abaixo do nível dela estão no seu registro (Bronze: Meadows e Black Forest; Iron: também Swamp e as cavernas da Mountain...).
+- O corvo Hugin explica isso na primeira vez que você pega uma vara de pesca e na primeira vez que constrói um Rod Stand.
 - As peças ficam guardadas dentro da vara, então vão com ela para qualquer baú, mundo ou servidor. A vara mostra as peças: cada uma fica com a cor do seu metal, e a linha e a boia também ao arremessar. A linha de Eitr brilha.
 
 ### Ægir's Log
@@ -171,6 +174,7 @@ Cada prato é feito no caldeirão com o peixe do bioma. A receita abre na primei
 
 - [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/)
 - O mod adiciona itens e uma construção, então todos os jogadores de um servidor devem ter. O servidor em si não precisa.
+- Funciona com o **Vikings Archer**: as habilidades de arco dele deixam a vara de pesca em paz, então segurar bloquear recolhe a linha.
 
 ## Instalação
 

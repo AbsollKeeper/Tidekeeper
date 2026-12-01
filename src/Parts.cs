@@ -80,7 +80,7 @@ namespace Tidekeeper
         {
             switch (s)
             {
-                case Slot.Line: return "Holds fish of the " + TierPlaces(tier) + ", line " + Pct(LineStrength(tier) - 1f) + " stronger";
+                case Slot.Line: return Holds(tier) + ", line " + Pct(LineStrength(tier) - 1f) + " stronger";
                 case Slot.Reel: return "Reels in " + Pct(ReelBonus(tier) - 1f) + " faster";
                 case Slot.Grip: return "Surges " + Pct(1f - GripBonus(tier)) + " weaker";
                 default: return "+" + HookExtra(tier).ToString("0.00", CultureInfo.InvariantCulture) + " s to set the hook";
@@ -89,18 +89,25 @@ namespace Tidekeeper
 
         private static string Pct(float f) { return Mathf.RoundToInt(f * 100f) + "%"; }
 
+        // the hardest fish a rod of this tier holds, and every easier one (the user, 2026-11-30: "of the swamp and
+        // the caves" read as if the rod held only those; the caves are the Mountain's frost caves)
         internal static string TierPlaces(int tier)
         {
             switch (tier)
             {
-                case 1: return "meadows";
-                case 2: return "meadows and the black forest";
-                case 3: return "swamp and the caves";
-                case 4: return "plains";
-                case 5: return "ocean";
-                case 6: return "mistlands";
-                default: return "ashlands and the deep north";
+                case 1: return "Meadows";
+                case 2: return "Black Forest";
+                case 3: return "Swamp and the Mountain caves";
+                case 4: return "Plains";
+                case 5: return "Ocean";
+                case 6: return "Mistlands";
+                default: return "Ashlands and the Deep North";
             }
+        }
+
+        internal static string Holds(int tier)
+        {
+            return tier <= 1 ? "Holds the fish of the Meadows" : "Holds every fish up to the " + TierPlaces(tier);
         }
 
         // ---- the parts on a rod
@@ -373,7 +380,7 @@ namespace Tidekeeper
                 int t;
                 if (on.TryGetValue(s, out t)) sb.Append("\n" + SlotName(s) + ": <color=yellow>" + PartName(s, t) + "</color>");
             }
-            sb.Append("\nHolds fish of the " + TierPlaces(Rod.Tier(item)));
+            sb.Append("\n" + Holds(Rod.Tier(item)));
             __result = sb.ToString();
         }
     }

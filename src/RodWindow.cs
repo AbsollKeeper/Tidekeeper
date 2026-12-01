@@ -389,7 +389,7 @@ namespace Tidekeeper
             if (_cardTitle == null || _cardTitle.font != LogBook._title.font) _cardTitle = new GUIStyle(LogBook._title) { alignment = TextAnchor.UpperCenter };
             _cardTitle.fontSize = Mathf.RoundToInt(22 * s);
             GUI.Label(new Rect(b.x, b.y + 6f * s, w, 32f * s), Localization.instance.Localize(_rod.m_shared.m_name), _cardTitle);
-            GUI.Label(new Rect(b.x, b.y + 40f * s, w, 24f * s), "Holds the fish of the " + Parts.TierPlaces(Rod.Tier(_rod)), Centered(LogBook._text, 16));
+            GUI.Label(new Rect(b.x, b.y + 40f * s, w, 24f * s), Parts.Holds(Rod.Tier(_rod)), Centered(LogBook._text, 16));
             GUI.Label(new Rect(b.x, b.y + 66f * s, w, 22f * s), "Click a slot to fit a part   ·   right click to take it off   ·   Esc or E to leave", Centered(LogBook._small, 14));
             if (Rods.Count > 1)
             {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+- Hugin's tips: the raven explains the fishing log and rod parts the first time you hold a fishing rod, and what each part does the first time you build a Rod Stand. / Dicas do Hugin: o corvo explica o registro de pesca e as peças da vara na primeira vez que você pega uma vara, e o que cada peça faz na primeira vez que constrói um Rod Stand.
+- Vikings Archer: holding block with a fishing rod reels the line again instead of asking for arrows (its bow abilities now skip the rod). / Vikings Archer: segurar bloquear com a vara volta a recolher a linha em vez de pedir flechas (as habilidades de arco dele agora ignoram a vara).
+- Clearer rod text: "Holds every fish up to the Swamp and the Mountain caves" instead of "Holds the fish of the swamp and the caves". / Texto da vara mais claro: "Holds every fish up to the Swamp and the Mountain caves" em vez de "Holds the fish of the swamp and the caves".
+
 ## 0.9.0
 - First release. / Primeira versão.
 - The fight: hold block to reel, ease off on surges, don't leave the line slack; the line wears with every mistake; at 2 m Use keeps the fish, Hide lets it go. / A luta: segure bloquear para recolher, solte nas arrancadas, não deixe a linha frouxa; a linha se desgasta a cada erro; a 2 m, Usar fica com o peixe, Esconder solta.

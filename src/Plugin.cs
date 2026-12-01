@@ -12,7 +12,7 @@ namespace Tidekeeper
     [BepInPlugin("felih.Tidekeeper", "Tidekeeper", VERSION)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string VERSION = "0.9.0";
+        public const string VERSION = "0.10.0";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Fight, Cast, FightSounds, Alerts, AutoBait, PrimitiveRod, RodParts, Dishes, ResetLog, DetailedLog;
