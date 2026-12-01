@@ -1,7 +1,7 @@
 {
   "name": "Tidekeeper",
-  "version_number": "0.10.0",
-  "website_url": "https://github.com/Felihens/Tidekeeper",
+  "version_number": "0.10.1",
+  "website_url": "https://github.com/AbsollKeeper/Tidekeeper",
   "description": "Fishing worth doing: a real fight on the line, bites you feel, rod parts in five metals, a log of every fish and a dish for every biome. No new fish: the game's own rod, baits and fish.",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2351"

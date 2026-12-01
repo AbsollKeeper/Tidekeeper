@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1
+
+- New icon. / Ícone novo.
+- Author is now Absoll, and the GitHub links moved to github.com/AbsollKeeper (the old ones still redirect). / O autor agora é Absoll, e os links do GitHub foram para github.com/AbsollKeeper (os antigos ainda redirecionam).
+- No changes in the game. / Nada muda no jogo.
+
 ## 0.10.0
 - Hugin's tips: the raven explains the fishing log and rod parts the first time you hold a fishing rod, and what each part does the first time you build a Rod Stand. / Dicas do Hugin: o corvo explica o registro de pesca e as peças da vara na primeira vez que você pega uma vara, e o que cada peça faz na primeira vez que constrói um Rod Stand.
 - Vikings Archer: holding block with a fishing rod reels the line again instead of asking for arrows (its bow abilities now skip the rod). / Vikings Archer: segurar bloquear com a vara volta a recolher a linha em vez de pedir flechas (as habilidades de arco dele agora ignoram a vara).
