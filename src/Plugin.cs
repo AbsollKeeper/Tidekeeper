@@ -12,7 +12,7 @@ namespace Tidekeeper
     [BepInPlugin("felih.Tidekeeper", "Tidekeeper", VERSION)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string VERSION = "0.10.1";
+        public const string VERSION = "0.11.0";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Fight, Cast, FightSounds, Alerts, AutoBait, PrimitiveRod, RodParts, Dishes, ResetLog, DetailedLog;
@@ -32,7 +32,7 @@ namespace Tidekeeper
                 "No text, only things you feel: a small plip and a tug of the rod when a fish nibbles and can be hooked, a soft low tone when it ignores your bait, and bubbles from the float when it lands near fish that take your bait (one per fish, up to three).");
             AlertVolume = Config.Bind("3 - Alerts", "Volume", 1f, new ConfigDescription("Volume of the bite plip, the wrong-bait tone and the bubbles.", new AcceptableValueRange<float>(0f, 2f)));
             LogKey = Config.Bind("6 - Log", "Key", new KeyboardShortcut(KeyCode.I),
-                "Opens Ægir's Log, your fishing log. With the Recipe Book installed on the same key, it opens a wheel: left the log, right the Recipe Book.");
+                "Opens Ægir's Log, your fishing log. With the Recipe Book or Wavekeeper on the same key, it opens a wheel with one choice for each.");
             LogScale = Config.Bind("6 - Log", "Scale", 1f, new ConfigDescription("Size of the log window (1 = normal).", new AcceptableValueRange<float>(0.6f, 2f)));
             ResetLog = Config.Bind("9 - Debug", "ResetLog", false, "Set to true to wipe your character's fishing log the next time it loads (it turns itself back off).");
             PrimitiveRod = Config.Bind("5 - Rod", "PrimitiveRod", true,
@@ -59,7 +59,8 @@ namespace Tidekeeper
         private void Update()
         {
             Tidekeeper.Fight.Keys();
-            LogWheel.Update();
+            KeepWheel.Update();
+            FishRecords.Update();
             Parts.Locks(false);
             Tidekeeper.Dishes.Locks(false);
             Tidekeeper.Dishes.Wisp();
@@ -78,7 +79,7 @@ namespace Tidekeeper
             FightHud.Draw();
             CastHud.Draw();
             LogBook.Draw();
-            LogWheel.Draw();
+            KeepWheel.Draw();
             RodWindow.Draw();
         }
 

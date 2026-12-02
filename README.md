@@ -42,10 +42,11 @@ Every module can be switched off on its own.
 - The parts are kept inside the rod, so they go with it to any chest, world or server. The rod shows them: each part takes on its metal's colour, and so do the line and the float when you cast. Eitr line glows.
 
 ### Ægir's Log
-- Press **I** to open your fishing log. If the Recipe Book uses the same key, a wheel opens instead: left for the log, right for the Recipe Book.
+- Press **I** to open your fishing log. If Recipe Book or Wavekeeper use the same key, a wheel opens instead to pick one. With only Tidekeeper, I opens the log straight away.
 - For each fish: whether you have seen it, the bait it likes, how many you caught, kept, released and lost, and the longest and heaviest one.
 - Every fish you lift out gets a length and a weight, pushed up by its level, written into the fish when you keep it.
 - The log is saved on your character, so it goes with you to any world or server.
+- **World records.** Each fish's page shows the top 10 anglers of this world: the heaviest one each of them landed, with its length. Your row is highlighted. Anglers with the mod who meet pass their records to each other, so the list fills up by word of mouth. On a new world it starts with the best fish in your log.
 
 ### A dish for every biome
 Each dish is made in the cauldron with that biome's fish. Its recipe opens the first time you catch one of its fish. The bonus lasts as long as the food.
@@ -148,10 +149,11 @@ Cada parte pode ser desligada separadamente.
 - As peças ficam guardadas dentro da vara, então vão com ela para qualquer baú, mundo ou servidor. A vara mostra as peças: cada uma fica com a cor do seu metal, e a linha e a boia também ao arremessar. A linha de Eitr brilha.
 
 ### Ægir's Log
-- Aperte **I** para abrir seu registro de pesca. Se o Recipe Book usa a mesma tecla, abre uma roda: esquerda para o registro, direita para o Recipe Book.
+- Aperte **I** para abrir seu registro de pesca. Se o Recipe Book ou o Wavekeeper usam a mesma tecla, abre uma roda para escolher. Só com o Tidekeeper, o I abre o registro direto.
 - Para cada peixe: se você já viu, a isca que ele gosta, quantos você pegou, guardou, soltou e perdeu, e o maior e o mais pesado.
 - Todo peixe que você tira da água ganha comprimento e peso, maiores conforme o nível dele, gravados no peixe quando você fica com ele.
 - O registro fica salvo no seu personagem, então vai com você para qualquer mundo ou servidor.
+- **Recordes do mundo.** A página de cada peixe mostra os 10 melhores pescadores deste mundo: o mais pesado que cada um pegou, com o comprimento. A sua linha fica destacada. Pescadores com o mod que se encontram passam os recordes um pro outro, e a lista vai enchendo no boca a boca. Num mundo novo ela começa com os melhores peixes do seu registro.
 
 ### Um prato para cada bioma
 Cada prato é feito no caldeirão com o peixe do bioma. A receita abre na primeira vez que você pega um dos peixes dela. O bônus dura enquanto a comida durar.

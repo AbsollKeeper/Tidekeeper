@@ -104,14 +104,14 @@ namespace Tidekeeper
 
         // ------------------------------------------------------------ drawing
 
-        internal static GUIStyle _bg, _panel, _title, _text, _small, _row, _rowSel, _tab, _tabOn, _chip, _head, _right;
+        internal static GUIStyle _bg, _panel, _title, _text, _small, _row, _rowSel, _tab, _tabOn, _chip, _close, _head, _right;
         private const float W = 1120f, H = 700f;
         private static readonly Color Gold = new Color(1f, 0.82f, 0.45f);
 
         internal static void Styles()
         {
             if (_bg == null || _bg.normal.background == null) { MakeStyles(); _fonted = false; }
-            if (!_fonted) _fonted = Skin.Fonts(_bg, _panel, _title, _head, _text, _small, _right, _row, _rowSel, _tab, _tabOn, _chip);
+            if (!_fonted) _fonted = Skin.Fonts(_bg, _panel, _title, _head, _text, _small, _right, _row, _rowSel, _tab, _tabOn, _chip, _close);
         }
 
         private static bool _fonted;
@@ -120,7 +120,7 @@ namespace Tidekeeper
         {
             // the Recipe Book's look, step 2: a thin gold edge round the window and its panels
             _bg = new GUIStyle(GUI.skin.box) { border = new RectOffset(2, 2, 2, 2), normal = { background = Skin.Framed(new Color(0.08f, 0.07f, 0.06f, 0.94f), new Color(0.95f, 0.72f, 0.3f, 0.55f)) } };
-            _panel = new GUIStyle(GUI.skin.box) { border = new RectOffset(2, 2, 2, 2), normal = { background = Skin.Framed(new Color(0f, 0f, 0f, 0.35f), new Color(0.95f, 0.72f, 0.3f, 0.16f)) }, padding = new RectOffset(8, 8, 8, 8) };
+            _panel = new GUIStyle(GUI.skin.box) { border = Skin.InsetBorder, normal = { background = Skin.Inset() }, padding = new RectOffset(8, 8, 8, 8) };
             _title = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold, normal = { textColor = Gold } };
             _head = new GUIStyle(GUI.skin.label) { fontSize = 16, fontStyle = FontStyle.Bold, normal = { textColor = Gold } };
             _text = new GUIStyle(GUI.skin.label) { fontSize = 15, wordWrap = true, normal = { textColor = new Color(0.92f, 0.9f, 0.85f) } };
@@ -130,10 +130,11 @@ namespace Tidekeeper
                 normal = { background = Tex(new Color(1f, 1f, 1f, 0.03f)), textColor = new Color(0.92f, 0.9f, 0.85f) },
                 hover = { background = Tex(new Color(1f, 0.8f, 0.4f, 0.12f)), textColor = Color.white } };
             _rowSel = new GUIStyle(_row) { normal = { background = Tex(new Color(1f, 0.75f, 0.3f, 0.3f)), textColor = Color.white } };
-            _tab = new GUIStyle(GUI.skin.button) { fontSize = 15, normal = { background = Tex(new Color(0f, 0f, 0f, 0.5f)), textColor = new Color(0.85f, 0.83f, 0.78f) },
-                hover = { background = Tex(new Color(1f, 0.8f, 0.4f, 0.2f)), textColor = Color.white } };
-            _tabOn = new GUIStyle(_tab) { normal = { background = Tex(new Color(0.95f, 0.72f, 0.3f, 0.85f)), textColor = Color.black }, fontStyle = FontStyle.Bold };
-            _chip = new GUIStyle(_tab) { fontSize = 13, padding = new RectOffset(4, 4, 2, 2) };
+            // tabs, chips and the ✕ look like the game's buttons (7b, 2026-12-01)
+            _tab = Skin.TabOff(new GUIStyle(GUI.skin.button) { fontSize = 15 });
+            _tabOn = Skin.TabOn(new GUIStyle(GUI.skin.button) { fontSize = 15 });
+            _chip = Skin.TabOff(new GUIStyle(GUI.skin.button) { fontSize = 13, padding = new RectOffset(6, 6, 3, 3) });
+            _close = Skin.Small(new GUIStyle(GUI.skin.button) { fontSize = 15 });
         }
 
         internal static void Draw()
@@ -146,15 +147,14 @@ namespace Tidekeeper
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(s, s, 1f));
             float sw = Screen.width / s, sh = Screen.height / s;
             Rect win = new Rect((sw - W) / 2f, (sh - H) / 2f, W, H);
-            GUI.Box(win, GUIContent.none, _bg);
-            GUI.Box(win, GUIContent.none, _bg);
+            Skin.Back(win);   // textured back (7b step 3)
 
             GUILayout.BeginArea(new Rect(win.x + 14, win.y + 10, W - 28, H - 20));
             GUILayout.BeginHorizontal();
             GUILayout.Label("Ægir's Log", _title);
             GUILayout.FlexibleSpace();
             GUILayout.Label(_caught + " of " + All.Count + " fish caught   ·   " + Plugin.LogKey.Value + " or Esc to close", _small);
-            if (GUILayout.Button("✕", _tab, GUILayout.Width(32))) Open = false;
+            if (GUILayout.Button("✕", _close, GUILayout.Width(32), GUILayout.Height(26))) Open = false;
             GUILayout.EndHorizontal();
             Rule(0.35f);
             GUILayout.Space(6);
@@ -266,6 +266,7 @@ namespace Tidekeeper
             if (!j.Caught)
             {
                 GUILayout.Label("None yet." + (j.Escaped > 0 ? "  " + j.Escaped + " got away." : ""), _small);
+                Records(e);
                 return;
             }
             Line("Kept", j.Kept.ToString());
@@ -275,6 +276,34 @@ namespace Tidekeeper
             Head("Your best");
             Line("Longest", j.BestCm.ToString("0.0") + " cm");
             Line("Heaviest", Journal.Weight(j.BestKg));
+            Records(e);
+        }
+
+        // the world records of this fish (FishRecords): the heaviest each angler landed here, passed along between anglers
+        private static void Records(Entry e)
+        {
+            GUILayout.Space(10);
+            Head("World records");
+            List<FishRecords.Entry> list = FishRecords.For(e.Id);
+            if (list.Count == 0) { GUILayout.Label("No one has landed one on this world yet.", _small); return; }
+            long me = Player.m_localPlayer != null ? Player.m_localPlayer.GetPlayerID() : 0L;
+            long today = FishRecords.Today();
+            for (int i = 0; i < list.Count && i < 10; i++)
+            {
+                FishRecords.Entry r = list[i];
+                Rect row = GUILayoutUtility.GetRect(10f, 26f, GUILayout.ExpandWidth(true), GUILayout.Height(26f));
+                if (r.Id == me) GUI.Box(row, GUIContent.none, _rowSel);
+                Color keep = GUI.color;
+                GUI.color = i == 0 ? new Color(1f, 0.84f, 0.3f) : i == 1 ? new Color(0.8f, 0.82f, 0.86f) : i == 2 ? new Color(0.85f, 0.55f, 0.3f) : new Color(0.7f, 0.68f, 0.62f);
+                GUI.Label(new Rect(row.x + 6, row.y + 3, 26, 20), (i + 1).ToString(), _text);
+                GUI.color = keep;
+                GUI.Label(new Rect(row.x + 32, row.y + 3, row.width - 260, 20), r.Name + (r.Id == me ? "  (you)" : ""), _text);
+                GUI.Label(new Rect(row.xMax - 226, row.y + 3, 80, 20), Journal.Weight(r.Kg), _text);
+                GUI.Label(new Rect(row.xMax - 146, row.y + 3, 60, 20), r.Cm.ToString("0") + " cm", _small);
+                long d = today - r.Day;
+                GUI.Label(new Rect(row.xMax - 86, row.y + 5, 80, 20), d <= 0 ? "today" : d == 1 ? "yesterday" : d + " days ago", _right);
+            }
+            GUILayout.Label("Records pass from angler to angler when you meet.", _small);
         }
 
         // the Recipe Book's step 2: a gold rule across the column, and a section heading with a short rule under it
@@ -331,7 +360,7 @@ namespace Tidekeeper
 
         // ---- while the log or the wheel is open: free mouse, no walking, looking, zooming or hotkeys; Esc closes it
 
-        internal static bool Busy { get { return Open || LogWheel.Open || RodWindow.Open; } }
+        internal static bool Busy { get { return Open || KeepWheel.Open || RodWindow.Open; } }
 
         [HarmonyPatch(typeof(GameCamera), "UpdateMouseCapture"), HarmonyPostfix]
         private static void FreeCursor()
@@ -371,7 +400,7 @@ namespace Tidekeeper
         [HarmonyPatch(typeof(Menu), "Update"), HarmonyPrefix]
         private static bool EscCloses()
         {
-            if (Busy && ZInput.GetKeyDown(KeyCode.Escape)) { Open = false; LogWheel.Open = false; RodWindow.Close(); return false; }
+            if (Busy && ZInput.GetKeyDown(KeyCode.Escape)) { Open = false; KeepWheel.Open = false; RodWindow.Close(); return false; }
             return true;
         }
     }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0
+
+- World records: each fish's page in Ægir's Log shows the top 10 anglers of this world (the heaviest one each landed). Anglers with the mod who meet pass their records to each other. / Recordes do mundo: a página de cada peixe no Ægir's Log mostra os 10 melhores pescadores deste mundo (o mais pesado de cada um). Pescadores com o mod que se encontram passam os recordes um pro outro.
+- The I wheel is shared with Recipe Book and Wavekeeper (Wave Records). With only one of them, I opens it straight away. Update Wavekeeper too. / A roda do I é dividida com o Recipe Book e o Wavekeeper (Wave Records). Com um só deles, o I abre direto. Atualize o Wavekeeper também.
+- Ægir's Log and the rod window have a textured back, sunk-in panels, a new scrollbar and buttons that look like the game's. / O Ægir's Log e a janela da vara têm fundo texturizado, painéis afundados, barra de rolagem nova e botões com o visual do jogo.
+- The rod window's bottom card is smaller and moves aside so it no longer covers the slots' names. / O cartão de baixo da janela da vara ficou menor e sai do caminho para não cobrir o nome dos espaços.
+
 ## 0.10.1
 
 - New icon. / Ícone novo.

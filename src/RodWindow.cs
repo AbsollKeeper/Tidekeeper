@@ -239,7 +239,7 @@ namespace Tidekeeper
                 GUI.DrawTexture(new Rect(at.x - 9f * s, at.y - 9f * s, 18f * s, 18f * s), Dot());
             }
             for (int i = 0; i < Parts.Slots.Length; i++) SlotBox(p, i, boxes[i], s, fade);
-            Card(p, s, fade);
+            Card(p, s, fade, boxes);
             if (_pick >= 0) PickList(p, _pick, boxes[_pick], s);
             else if (_hoverSlot >= 0) Hint(_hoverSlot, boxes[_hoverSlot], s);
             GUI.color = keep;
@@ -380,23 +380,32 @@ namespace Tidekeeper
         }
 
         // at the bottom: which rod, what it holds, how to leave
-        private static void Card(Player p, float s, float fade)
+        // smaller than at first and out of the slots' way (the user, 2026-12-01: "the bottom window is too big and
+        // covers the Grip text"): if it would cover a slot or its name, it moves to the left of it
+        private static void Card(Player p, float s, float fade, Rect[] boxes)
         {
-            float w = 640f * s, h = (Rods.Count > 1 ? 126f : 96f) * s;
-            Rect b = new Rect((UnityEngine.Screen.width - w) / 2f, UnityEngine.Screen.height - h - 40f * s, w, h);
+            float w = 430f * s, h = (Rods.Count > 1 ? 120f : 90f) * s;
+            Rect b = new Rect((UnityEngine.Screen.width - w) / 2f, UnityEngine.Screen.height - h - 24f * s, w, h);
+            foreach (Rect box in boxes)
+            {
+                Rect named = new Rect(box.x - 34f * s, box.y - 6f * s, box.width + 68f * s, box.height + 42f * s);   // the slot, its name under it
+                if (named.Overlaps(b)) b.x = Mathf.Min(b.x, named.x - w - 12f * s);
+            }
+            b.x = Mathf.Max(16f * s, b.x);
             GUI.color = new Color(1f, 1f, 1f, fade);
-            GUI.Box(b, GUIContent.none, LogBook._bg);
+            Skin.Back(b);
             if (_cardTitle == null || _cardTitle.font != LogBook._title.font) _cardTitle = new GUIStyle(LogBook._title) { alignment = TextAnchor.UpperCenter };
-            _cardTitle.fontSize = Mathf.RoundToInt(22 * s);
-            GUI.Label(new Rect(b.x, b.y + 6f * s, w, 32f * s), Localization.instance.Localize(_rod.m_shared.m_name), _cardTitle);
-            GUI.Label(new Rect(b.x, b.y + 40f * s, w, 24f * s), Parts.Holds(Rod.Tier(_rod)), Centered(LogBook._text, 16));
-            GUI.Label(new Rect(b.x, b.y + 66f * s, w, 22f * s), "Click a slot to fit a part   ·   right click to take it off   ·   Esc or E to leave", Centered(LogBook._small, 14));
+            _cardTitle.fontSize = Mathf.RoundToInt(20 * s);
+            GUI.Label(new Rect(b.x, b.y + 6f * s, w, 30f * s), Localization.instance.Localize(_rod.m_shared.m_name), _cardTitle);
+            GUI.Label(new Rect(b.x, b.y + 36f * s, w, 22f * s), Parts.Holds(Rod.Tier(_rod)), Centered(LogBook._text, 15));
+            GUI.Label(new Rect(b.x, b.y + 58f * s, w, 18f * s), "Click a slot to fit a part  ·  right click takes it off", Centered(LogBook._small, 13));
+            GUI.Label(new Rect(b.x, b.y + 72f * s, w, 18f * s), "Esc or E to leave", Centered(LogBook._small, 13));
             if (Rods.Count > 1)
             {
                 Scaled(LogBook._chip, 13, s);
-                float bw = 150f * s;
-                if (GUI.Button(new Rect(b.center.x - bw - 4f * s, b.y + 94f * s, bw, 26f * s), "< previous rod", LogBook._chip)) Next(-1);
-                if (GUI.Button(new Rect(b.center.x + 4f * s, b.y + 94f * s, bw, 26f * s), "next rod >", LogBook._chip)) Next(1);
+                float bw = 140f * s;
+                if (GUI.Button(new Rect(b.center.x - bw - 4f * s, b.y + 90f * s, bw, 24f * s), "< previous rod", LogBook._chip)) Next(-1);
+                if (GUI.Button(new Rect(b.center.x + 4f * s, b.y + 90f * s, bw, 24f * s), "next rod >", LogBook._chip)) Next(1);
                 Unscale();
             }
         }

@@ -188,6 +188,7 @@ namespace Tidekeeper
             if (st.LenCm > e.BestCm) e.BestCm = st.LenCm;
             if (st.Kg > e.BestKg) e.BestKg = st.Kg;
             Save(p);
+            FishRecords.Submit(p, Id(st.Fish), st.Kg, st.LenCm);
             if (kept)
             {
                 ItemDrop d = st.Fish.GetComponent<ItemDrop>();   // the item you get is a copy of this one
