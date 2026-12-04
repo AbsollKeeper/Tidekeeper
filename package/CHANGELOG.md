@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.1
+
+- Fixed: fishing from a boat could flip it or throw you off. The fish and the float no longer collide with boats, and during a fight they pass through players too. / Corrigido: pescar de um barco podia virar o barco ou arremessar você. O peixe e a boia não colidem mais com barcos e, durante a luta, atravessam os jogadores também.
+- With DetailedLog on, sudden jolts of you or your boat while fishing are written to the log. / Com o DetailedLog ligado, solavancos de você ou do barco durante a pesca são gravados no log.
+
 ## 0.11.0
 
 - World records: each fish's page in Ægir's Log shows the top 10 anglers of this world (the heaviest one each landed). Anglers with the mod who meet pass their records to each other. / Recordes do mundo: a página de cada peixe no Ægir's Log mostra os 10 melhores pescadores deste mundo (o mais pesado de cada um). Pescadores com o mod que se encontram passam os recordes um pro outro.

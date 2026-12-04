@@ -223,6 +223,7 @@ namespace Tidekeeper
             st.Act = 0; st.ActUntil = 0f; st.NextAct = Time.time + UnityEngine.Random.Range(2.5f, 4f);
             st.Started = Time.time;
             st.LastWater = fish.transform.position;
+            Boats.FightStarts(fish, ff);
             Plugin.Detail("[fight] hooked " + fish.name + " level " + st.Quality + (st.Common ? " (common)" : "") + ", tier " + st.Tier + " on a rod for tier " + st.RodTier
                 + " (line " + st.RodStrength + ", reel " + st.Reel + ", grip " + st.Grip + ")" + (st.Tier > st.RodTier ? ": too strong for this rod" : "") + " at " + dist.ToString("0.0")
                 + " m, fight line starts at " + st.Line.ToString("0.0") + " m, skill " + owner.GetSkillFactor(Skills.SkillType.Fishing).ToString("0.00"));
@@ -641,9 +642,10 @@ namespace Tidekeeper
             Vector3 to = owner.transform.position - fp; to.y = 0f;
             if (to.sqrMagnitude < 0.01f) return true;
             to.Normalize();
-            foreach (Collider c in Physics.OverlapSphere(fp, 0.35f, SolidMask)) if (!c.isTrigger && !c.transform.IsChildOf(fish.transform)) return false;
-            RaycastHit hit;
-            return !Physics.SphereCast(fp, 0.25f, to, out hit, 2f, SolidMask);
+            foreach (Collider c in Physics.OverlapSphere(fp, 0.35f, SolidMask)) if (!c.isTrigger && !c.transform.IsChildOf(fish.transform) && !Boats.Is(c)) return false;
+            foreach (RaycastHit hit in Physics.SphereCastAll(fp, 0.25f, to, 2f, SolidMask, QueryTriggerInteraction.Ignore))
+                if (!hit.collider.transform.IsChildOf(fish.transform) && !Boats.Is(hit.collider)) return false;
+            return true;
         }
 
         private static void StartHang(FightState st, Fish fish, Character owner)
